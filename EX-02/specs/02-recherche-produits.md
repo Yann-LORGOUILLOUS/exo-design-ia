@@ -77,3 +77,9 @@
 - Ordre de lecture : ① producteur, ② nom, ③ prix.
 - Leviers : taille (majuscules) et espace autour.
 - Raison : la recherche porte sur le produit, pas sur le producteur.
+
+## Prototype (EX-05)
+
+- Question : Après avoir effectué une recherche sur un produit, un utilisateur peut-il l'ajouter à son panier en un clic et poursuivre ses recherches ?
+- Réponse attendue : Oui = après « Ajouter », le panier s'ouvre en panneau latéral avec le produit ajouté ; quand je le ferme, je retrouve ma page de recherche.
+- Ce que ce prototype ne prouve pas : La vitesse de la réponse serveur.

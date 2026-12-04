@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier Local — Panier ouvert</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F5F5F5',
+        'on-background': '#212529',
+        'surface': '#F5F5F5',
+        'on-surface': '#212529',
+        'primary': '#2F6B3A',
+        'on-primary': '#FFFFFF',
+        'error': '#B02A37',
+        'on-error': '#FFFFFF',
+        'outline': '#212529',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'helper': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-bold': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'helper-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'helper-sm-bold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>[hidden] { display: none !important; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- En-tête avec accès au panier -->
+    <header class="sticky top-0 z-10 bg-surface border-b border-outline px-md py-sm">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">storefront</span>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            Panier Local
+          </h1>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span>
+          <span data-design-text-token="body-md-bold" class="tabular-nums">Panier (2)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenu principal en arrière-plan -->
+    <main class="flex-1 flex flex-col gap-md p-md">
+      <section aria-label="Recherche de produits" class="flex flex-col gap-sm">
+        <label for="search-input" data-design-text-token="helper-sm-bold" class="font-helper text-helper-sm-bold text-on-surface">
+          Rechercher par nom ou catégorie
+        </label>
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full gap-sm">
+          <div class="relative flex-1">
+            <input id="search-input" type="search" aria-label="Rechercher un produit ou une catégorie" placeholder="Miel, fromage, œufs..." class="w-full min-h-touch pl-md pr-md py-sm rounded bg-surface text-on-surface border border-outline font-body text-body-md placeholder:text-on-surface">
+          </div>
+          <button type="submit" aria-label="Lancer la recherche" class="inline-flex items-center justify-center min-w-touch min-h-touch px-md rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+        </form>
+      </section>
+
+      <section aria-label="Liste des produits" class="grid grid-cols-1 gap-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface">
+              Miel de châtaignier
+            </h2>
+            <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+              9,50 € / pot de 250 g
+            </p>
+            <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+              Rucher des Causses
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Voile d'arrière-plan + Panneau latéral du panier ouvert (sans total) -->
+  <div id="cart-overlay" class="fixed inset-0 z-30 flex justify-end bg-on-surface/50">
+    <!-- COMPONENT: drawer-right -->
+    <aside data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" class="w-full max-w-sm bg-surface text-on-surface border-l border-outline flex flex-col min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <header class="flex items-center justify-between gap-md p-md border-b border-outline">
+        <h2 id="cart-drawer-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          Votre panier
+        </h2>
+        <!-- COMPONENT: button-icon -->
+        <button id="close-cart-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fermer le panier" class="inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline transition-colors duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex-1 flex flex-col gap-md p-md overflow-y-auto">
+        <ul id="cart-items-list" class="flex flex-col gap-sm">
+          <!-- Article 1 dans le panier -->
+          <li class="flex flex-col gap-xs p-sm rounded border border-outline bg-surface">
+            <span data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+              Miel de châtaignier
+            </span>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface tabular-nums">
+                9,50 € / pot de 250 g
+              </span>
+              <div class="flex items-center gap-xs">
+                <button type="button" aria-label="Retirer une unité de Miel de châtaignier" class="inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold">
+                  <span data-design-text-token="body-md-bold">−</span>
+                </button>
+                <span data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums px-xs">
+                  1
+                </span>
+                <button type="button" aria-label="Ajouter une unité de Miel de châtaignier" class="inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold">
+                  <span data-design-text-token="body-md-bold">+</span>
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- Article 2 dans le panier -->
+          <li class="flex flex-col gap-xs p-sm rounded border border-outline bg-surface">
+            <span data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+              Tomme de brebis, demi-affinée
+            </span>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface tabular-nums">
+                14,90 € / la pièce d&#39;environ 1,8 kg
+              </span>
+              <div class="flex items-center gap-xs">
+                <button type="button" aria-label="Retirer une unité de Tomme de brebis, demi-affinée" class="inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold">
+                  <span data-design-text-token="body-md-bold">−</span>
+                </button>
+                <span data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums px-xs">
+                  1
+                </span>
+                <button type="button" aria-label="Ajouter une unité de Tomme de brebis, demi-affinée" class="inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold">
+                  <span data-design-text-token="body-md-bold">+</span>
+                </button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_CART = 'panier_local_cart';
+      const STORAGE_STATE = 'panier_local_state';
+      const overlay = document.getElementById('cart-overlay');
+      const closeBtn = document.getElementById('close-cart-btn');
+      const cartList = document.getElementById('cart-items-list');
+
+      function readStorage(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      function closeAndReturn() {
+        const savedState = readStorage(STORAGE_STATE) || {};
+        const params = new URLSearchParams();
+        if (savedState.query) params.set('q', savedState.query);
+        if (savedState.category) params.set('cat', savedState.category);
+        const qs = params.toString();
+        window.location.href = '../recherche-produits/RechercheProduits.html' + (qs ? '?' + qs : '');
+      }
+
+      closeBtn.addEventListener('click', closeAndReturn);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeAndReturn();
+      });
+
+      const savedCart = readStorage(STORAGE_CART);
+      if (savedCart && typeof savedCart === 'object' && Object.keys(savedCart).length > 0) {
+        const cart = new Map(Object.entries(savedCart));
+        const render = () => {
+          cartList.innerHTML = '';
+          cart.forEach((item, id) => {
+            if (!item || item.qty <= 0) return;
+            const li = document.createElement('li');
+            li.className = 'flex flex-col gap-xs p-sm rounded border border-outline bg-surface';
+
+            const title = document.createElement('span');
+            title.setAttribute('data-design-text-token', 'body-md-bold');
+            title.className = 'font-body text-body-md-bold text-on-surface text-pretty';
+            title.textContent = item.name;
+
+            const bottomRow = document.createElement('div');
+            bottomRow.className = 'flex items-center justify-between gap-sm';
+
+            const unitPrice = document.createElement('span');
+            unitPrice.setAttribute('data-design-text-token', 'helper-sm');
+            unitPrice.className = 'font-helper text-helper-sm text-on-surface tabular-nums';
+            unitPrice.textContent = item.price + ' € / ' + item.unit;
+
+            const controls = document.createElement('div');
+            controls.className = 'flex items-center gap-xs';
+
+            const decBtn = document.createElement('button');
+            decBtn.type = 'button';
+            decBtn.setAttribute('aria-label', 'Retirer une unité de ' + item.name);
+            decBtn.className = 'inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold';
+            decBtn.textContent = '−';
+            decBtn.addEventListener('click', () => {
+              if (item.qty <= 1) cart.delete(id);
+              else item.qty -= 1;
+              const obj = {};
+              cart.forEach((v, k) => { obj[k] = v; });
+              writeStorage(STORAGE_CART, obj);
+              render();
+            });
+
+            const qtyLabel = document.createElement('span');
+            qtyLabel.setAttribute('data-design-text-token', 'body-md-bold');
+            qtyLabel.className = 'font-body text-body-md-bold text-on-surface tabular-nums px-xs';
+            qtyLabel.textContent = String(item.qty);
+
+            const incBtn = document.createElement('button');
+            incBtn.type = 'button';
+            incBtn.setAttribute('aria-label', 'Ajouter une unité de ' + item.name);
+            incBtn.className = 'inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold';
+            incBtn.textContent = '+';
+            incBtn.addEventListener('click', () => {
+              item.qty += 1;
+              const obj = {};
+              cart.forEach((v, k) => { obj[k] = v; });
+              writeStorage(STORAGE_CART, obj);
+              render();
+            });
+
+            controls.appendChild(decBtn);
+            controls.appendChild(qtyLabel);
+            controls.appendChild(incBtn);
+            bottomRow.appendChild(unitPrice);
+            bottomRow.appendChild(controls);
+            li.appendChild(title);
+            li.appendChild(bottomRow);
+            cartList.appendChild(li);
+          });
+        };
+        render();
+      }
+    })();
+  </script>
+
+
+</body></html>
