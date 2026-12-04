@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier Local — Recherche</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F5F5F5',
+        'on-background': '#212529',
+        'surface': '#F5F5F5',
+        'on-surface': '#212529',
+        'primary': '#2F6B3A',
+        'on-primary': '#FFFFFF',
+        'error': '#B02A37',
+        'on-error': '#FFFFFF',
+        'outline': '#212529',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'touch': '44px',
+      },
+      fontFamily: {
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'helper': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md-bold': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'helper-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'helper-sm-bold': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>[hidden] { display: none !important; } .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- En-tête avec accès au panier -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-md py-sm">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">storefront</span>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+            Panier Local
+          </h1>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="open-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-haspopup="dialog" aria-controls="cart-drawer" class="inline-flex items-center justify-center gap-sm min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_basket</span>
+          <span id="header-cart-label" data-design-text-token="body-md-bold" class="tabular-nums">Panier (0)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 flex flex-col gap-md p-md">
+
+      <!-- Champ de recherche -->
+      <section aria-label="Recherche de produits" class="flex flex-col gap-sm">
+        <label for="search-input" data-design-text-token="helper-sm-bold" class="font-helper text-helper-sm-bold text-on-surface">
+          Rechercher par nom ou catégorie
+        </label>
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full gap-sm">
+          <div class="relative flex-1">
+            <input id="search-input" type="search" aria-label="Rechercher un produit ou une catégorie" placeholder="Miel, fromage, œufs..." class="w-full min-h-touch pl-md pr-md py-sm rounded bg-surface text-on-surface border border-outline font-body text-body-md placeholder:text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <button type="submit" aria-label="Lancer la recherche" class="inline-flex items-center justify-center min-w-touch min-h-touch px-md rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Filtre unique par catégorie, toujours visible au-dessus de la liste -->
+      <section aria-label="Filtre par catégorie" class="flex flex-col gap-sm">
+        <span data-design-text-token="helper-sm-bold" class="font-helper text-helper-sm-bold text-on-surface">
+          Catégorie
+        </span>
+        <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filtrer par catégorie">
+          <!-- COMPONENT: chip-filter-selected -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" data-filter-category="tout" aria-pressed="true" class="filter-cat-btn inline-flex items-center justify-center gap-xs min-h-touch px-md py-sm rounded-full bg-primary text-on-primary border border-primary font-helper text-helper-sm-bold transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span data-design-text-token="helper-sm-bold">Tout</span>
+          </button>
+          <!-- COMPONENT: chip-filter -->
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" data-filter-category="épicerie" aria-pressed="false" class="filter-cat-btn inline-flex items-center justify-center gap-xs min-h-touch px-md py-sm rounded-full bg-surface text-on-surface border border-outline font-helper text-helper-sm-bold transition-colors duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span data-design-text-token="helper-sm-bold">épicerie</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" data-filter-category="crèmerie et œufs" aria-pressed="false" class="filter-cat-btn inline-flex items-center justify-center gap-xs min-h-touch px-md py-sm rounded-full bg-surface text-on-surface border border-outline font-helper text-helper-sm-bold transition-colors duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span data-design-text-token="helper-sm-bold">crèmerie et œufs</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" data-filter-category="fruits et légumes" aria-pressed="false" class="filter-cat-btn inline-flex items-center justify-center gap-xs min-h-touch px-md py-sm rounded-full bg-surface text-on-surface border border-outline font-helper text-helper-sm-bold transition-colors duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span data-design-text-token="helper-sm-bold">fruits et légumes</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" data-filter-category="fromages" aria-pressed="false" class="filter-cat-btn inline-flex items-center justify-center gap-xs min-h-touch px-md py-sm rounded-full bg-surface text-on-surface border border-outline font-helper text-helper-sm-bold transition-colors duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span data-design-text-token="helper-sm-bold">fromages</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Liste de produits (aucune photo ; ordre : nom, prix + unité, producteur) -->
+      <section aria-label="Liste des produits">
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md items-stretch">
+
+          <!-- Produit 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p1" data-name="Miel de châtaignier" data-category="épicerie" data-price="9,50" data-unit="pot de 250 g" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Miel de châtaignier
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                9,50 € / pot de 250 g
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Rucher des Causses
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p2" data-name="Pain d&#39;épices au miel de châtaignier" data-category="épicerie" data-price="6,80" data-unit="sachet de 350 g" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Pain d&#39;épices au miel de châtaignier
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                6,80 € / sachet de 350 g
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Rucher des Causses
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 3 : Nom très long qui reste entier -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p3" data-name="Confiture extra de châtaigne et vanille Bourbon de Madagascar, pot familial à partager" data-category="épicerie" data-price="11,40" data-unit="pot de 320 g" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Confiture extra de châtaigne et vanille Bourbon de Madagascar, pot familial à partager
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                11,40 € / pot de 320 g
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Rucher des Causses
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p4" data-name="Œufs plein air, douzaine" data-category="crèmerie et œufs" data-price="4,20" data-unit="la douzaine" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Œufs plein air, douzaine
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                4,20 € / la douzaine
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Ferme du Haut Bois
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p5" data-name="Œufs plein air, douzaine" data-category="crèmerie et œufs" data-price="4,60" data-unit="la douzaine" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Œufs plein air, douzaine
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                4,60 € / la douzaine
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Earl du Val Ferrand
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p6" data-name="Pommes de terre Amandine" data-category="fruits et légumes" data-price="3,10" data-unit="le sac de 5 kg" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Pommes de terre Amandine
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                3,10 € / le sac de 5 kg
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Earl du Val Ferrand
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 7 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p7" data-name="Tomme de brebis, demi-affinée" data-category="fromages" data-price="14,90" data-unit="la pièce d&#39;environ 1,8 kg" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Tomme de brebis, demi-affinée
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                14,90 € / la pièce d&#39;environ 1,8 kg
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Bergerie de la Combe Verte
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 8 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p8" data-name="Yaourts de brebis nature" data-category="crèmerie et œufs" data-price="3,40" data-unit="barquette de 8 pots" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Yaourts de brebis nature
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                3,40 € / barquette de 8 pots
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Bergerie de la Combe Verte
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Produit 9 : Catégorie vide (apparaît uniquement sous Tout) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-product-id="p9" data-name="Jus de pomme pétillant" data-category data-price="7,20" data-unit="bouteille de 75 cl" class="product-card flex flex-col justify-between gap-sm p-md bg-surface text-on-surface border border-outline rounded h-full">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface text-pretty">
+                Jus de pomme pétillant
+              </h2>
+              <p data-design-text-token="body-md-bold" class="font-body text-body-md-bold text-on-surface tabular-nums">
+                7,20 € / bouteille de 75 cl
+              </p>
+              <p data-design-text-token="helper-sm" class="font-helper text-helper-sm text-on-surface">
+                Ferme du Haut Bois
+              </p>
+            </div>
+            <div class="pt-xs">
+              <button type="button" class="add-cart-btn inline-flex items-center justify-center gap-xs w-full min-h-touch px-md py-sm rounded bg-primary text-on-primary font-body text-body-md-bold transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="body-md-bold">Ajouter</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Panneau latéral du panier (liste les produits ajoutés, sans total) -->
+  <!-- COMPONENT: drawer-right -->
+  <dialog id="cart-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="cart-drawer-title" class="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-surface text-on-surface border-l border-outline p-0 backdrop:bg-on-surface/50">
+    <div class="flex flex-col min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex items-center justify-between gap-md p-md border-b border-outline">
+        <h2 id="cart-drawer-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          Votre panier
+        </h2>
+        <!-- COMPONENT: button-icon -->
+        <button id="close-cart-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fermer le panier" class="inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline transition-colors duration-state-change ease-state-change hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 flex flex-col gap-md p-md overflow-y-auto">
+        <p id="cart-empty-msg" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Votre panier est vide.
+        </p>
+        <ul id="cart-items-list" class="flex flex-col gap-sm" hidden></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const STORAGE_CART = 'panier_local_cart';
+      const STORAGE_STATE = 'panier_local_state';
+
+      const searchForm = document.getElementById('search-form');
+      const searchInput = document.getElementById('search-input');
+      const catButtons = Array.from(document.querySelectorAll('.filter-cat-btn'));
+      const productCards = Array.from(document.querySelectorAll('.product-card'));
+
+      const cartDrawer = document.getElementById('cart-drawer');
+      const openCartBtn = document.getElementById('open-cart-btn');
+      const closeCartBtn = document.getElementById('close-cart-btn');
+      const headerCartLabel = document.getElementById('header-cart-label');
+      const cartEmptyMsg = document.getElementById('cart-empty-msg');
+      const cartItemsList = document.getElementById('cart-items-list');
+
+      let activeCategory = 'tout';
+      const cart = new Map();
+
+      function readStorage(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      function saveCart() {
+        const obj = {};
+        cart.forEach((v, k) => { obj[k] = v; });
+        writeStorage(STORAGE_CART, obj);
+      }
+
+      function saveState() {
+        writeStorage(STORAGE_STATE, {
+          query: searchInput.value.trim(),
+          category: activeCategory,
+        });
+      }
+
+      function countMatches(query, category) {
+        const q = (query || '').trim().toLowerCase();
+        const cat = (category || 'tout').toLowerCase();
+        let count = 0;
+        productCards.forEach((card) => {
+          const name = (card.dataset.name || '').toLowerCase();
+          const cardCat = (card.dataset.category || '').toLowerCase();
+          const matchesQuery = !q || name.includes(q) || cardCat.includes(q);
+          const matchesCategory = cat === 'tout' || cardCat === cat;
+          if (matchesQuery && matchesCategory) count += 1;
+        });
+        return count;
+      }
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        productCards.forEach((card) => {
+          const name = (card.dataset.name || '').toLowerCase();
+          const category = (card.dataset.category || '').toLowerCase();
+
+          const matchesQuery = !query || name.includes(query) || category.includes(query);
+          const matchesCategory = activeCategory === 'tout' || category === activeCategory;
+          const visible = matchesQuery && matchesCategory;
+
+          card.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+
+        saveState();
+        return visibleCount;
+      }
+
+      function updateChipStyle(btn, active) {
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.setAttribute('data-component-id', active ? 'chip-filter-selected' : 'chip-filter');
+        if (active) {
+          btn.classList.remove('bg-surface', 'text-on-surface', 'border-outline');
+          btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        } else {
+          btn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+          btn.classList.add('bg-surface', 'text-on-surface', 'border-outline');
+        }
+      }
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = (btn.dataset.filterCategory || 'tout').toLowerCase();
+          catButtons.forEach((b) => updateChipStyle(b, b === btn));
+          const visibleCount = applyFilters();
+          if (visibleCount === 0) {
+            const params = new URLSearchParams({ q: searchInput.value.trim(), cat: activeCategory });
+            window.location.href = '../recherche-aucun-resultat/RechercheAucunResultat.html?' + params.toString();
+          }
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const visibleCount = applyFilters();
+        if (visibleCount === 0) {
+          const params = new URLSearchParams({ q: searchInput.value.trim(), cat: activeCategory });
+          window.location.href = '../recherche-aucun-resultat/RechercheAucunResultat.html?' + params.toString();
+        }
+      });
+
+      function renderCart() {
+        let totalQty = 0;
+        cartItemsList.innerHTML = '';
+
+        cart.forEach((item, id) => {
+          totalQty += item.qty;
+
+          const li = document.createElement('li');
+          li.className = 'flex flex-col gap-xs p-sm rounded border border-outline bg-surface';
+
+          const title = document.createElement('span');
+          title.setAttribute('data-design-text-token', 'body-md-bold');
+          title.className = 'font-body text-body-md-bold text-on-surface text-pretty';
+          title.textContent = item.name;
+
+          const bottomRow = document.createElement('div');
+          bottomRow.className = 'flex items-center justify-between gap-sm';
+
+          const unitPrice = document.createElement('span');
+          unitPrice.setAttribute('data-design-text-token', 'helper-sm');
+          unitPrice.className = 'font-helper text-helper-sm text-on-surface tabular-nums';
+          unitPrice.textContent = item.price + ' € / ' + item.unit;
+
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-xs';
+
+          const decBtn = document.createElement('button');
+          decBtn.type = 'button';
+          decBtn.setAttribute('aria-label', 'Retirer une unité de ' + item.name);
+          decBtn.className = 'inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold';
+          decBtn.textContent = '−';
+          decBtn.addEventListener('click', () => {
+            if (item.qty <= 1) {
+              cart.delete(id);
+            } else {
+              item.qty -= 1;
+            }
+            saveCart();
+            renderCart();
+          });
+
+          const qtyLabel = document.createElement('span');
+          qtyLabel.setAttribute('data-design-text-token', 'body-md-bold');
+          qtyLabel.className = 'font-body text-body-md-bold text-on-surface tabular-nums px-xs';
+          qtyLabel.textContent = String(item.qty);
+
+          const incBtn = document.createElement('button');
+          incBtn.type = 'button';
+          incBtn.setAttribute('aria-label', 'Ajouter une unité de ' + item.name);
+          incBtn.className = 'inline-flex items-center justify-center min-w-touch min-h-touch rounded bg-surface text-on-surface border border-outline font-body text-body-md-bold';
+          incBtn.textContent = '+';
+          incBtn.addEventListener('click', () => {
+            item.qty += 1;
+            saveCart();
+            renderCart();
+          });
+
+          controls.appendChild(decBtn);
+          controls.appendChild(qtyLabel);
+          controls.appendChild(incBtn);
+
+          bottomRow.appendChild(unitPrice);
+          bottomRow.appendChild(controls);
+
+          li.appendChild(title);
+          li.appendChild(bottomRow);
+          cartItemsList.appendChild(li);
+        });
+
+        headerCartLabel.textContent = 'Panier (' + totalQty + ')';
+        cartEmptyMsg.hidden = totalQty > 0;
+        cartItemsList.hidden = totalQty === 0;
+      }
+
+      document.querySelectorAll('.add-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.product-card');
+          if (!card) return;
+          const id = card.dataset.productId;
+          const existing = cart.get(id);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            cart.set(id, {
+              name: card.dataset.name || '',
+              price: card.dataset.price || '',
+              unit: card.dataset.unit || '',
+              qty: 1,
+            });
+          }
+          saveCart();
+          renderCart();
+          if (!cartDrawer.open) {
+            cartDrawer.showModal();
+          }
+        });
+      });
+
+      openCartBtn.addEventListener('click', () => {
+        if (!cartDrawer.open) {
+          cartDrawer.showModal();
+        }
+      });
+
+      closeCartBtn.addEventListener('click', () => {
+        cartDrawer.close();
+      });
+
+      cartDrawer.addEventListener('click', (e) => {
+        if (e.target === cartDrawer) {
+          cartDrawer.close();
+        }
+      });
+
+      // Restore persisted state on load
+      const params = new URLSearchParams(window.location.search);
+      const savedState = readStorage(STORAGE_STATE);
+      const initialQuery = params.has('q') ? params.get('q') : (savedState && savedState.query) || '';
+      const initialCat = params.has('cat') ? params.get('cat') : (savedState && savedState.category) || 'tout';
+
+      if (initialQuery) searchInput.value = initialQuery;
+      if (initialCat) {
+        activeCategory = initialCat.toLowerCase();
+        catButtons.forEach((b) => updateChipStyle(b, (b.dataset.filterCategory || 'tout').toLowerCase() === activeCategory));
+      }
+
+      const savedCart = readStorage(STORAGE_CART);
+      if (savedCart && typeof savedCart === 'object') {
+        Object.keys(savedCart).forEach((k) => {
+          if (savedCart[k] && savedCart[k].qty > 0) {
+            cart.set(k, savedCart[k]);
+          }
+        });
+      }
+
+      renderCart();
+      if (countMatches(searchInput.value, activeCategory) > 0) {
+        applyFilters();
+      }
+    })();
+  </script>
+
+
+</body></html>
